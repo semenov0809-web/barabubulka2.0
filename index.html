@@ -1,0 +1,408 @@
+}
+```html
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BARABUBULKA 2.0 — MEME CHAOS</title>
+<style>
+{box-sizing:border-box}
+body{
+ margin:0;background:linear-gradient(135deg,#100d29,#28134a,#102b42);
+ color:white;font-family:Arial,sans-serif;text-align:center;
+}
+header{
+ padding:25px 10px;
+ background:linear-gradient(100deg,#ff512f,#dd2476,#7b2ff7);
+}
+h1{font-size:clamp(28px,7vw,48px);margin:0;text-shadow:3px 4px #222}
+header p{font-weight:bold}
+nav{
+ display:flex;flex-wrap:wrap;justify-content:center;
+ gap:5px;padding:12px;background:#100d20;
+ position:sticky;top:0;z-index:5;
+}
+button{
+ border:0;border-radius:13px;padding:12px 15px;margin:5px;
+ background:#ffca3a;color:#21152c;font-weight:bold;
+ font-size:15px;cursor:pointer;
+}
+button:active{transform:scale(.94)}
+button:disabled{opacity:.5;cursor:not-allowed}
+section{
+ display:none;width:95%;max-width:950px;margin:20px auto;
+ padding:20px;background:#211d43;border:2px solid #7656a8;
+ border-radius:20px;box-shadow:0 8px 25px #0006;
+}
+section.active{display:block}
+h2{color:#ffdc64}
+.card{
+ background:#342c60;border-radius:17px;padding:17px;
+ margin:12px 0;
+}
+.big{font-size:32px;font-weight:bold;color:#ffdc64}
+.small{font-size:13px;color:#c9c4e6}
+canvas{
+ width:100%;max-width:650px;background:#182b32;
+ border:3px solid #ffdc64;border-radius:13px;
+ touch-action:none;
+}
+.shopItem{
+ display:inline-block;vertical-align:top;
+ width:145px;max-width:45%;background:#40356d;
+ padding:12px;border-radius:15px;margin:7px;
+}
+.shopItem .emoji{font-size:38px}
+#bikeTrack{
+ height:190px;position:relative;overflow:hidden;
+ border-radius:15px;
+ background:linear-gradient(#8ecae6 0 55%,#5b8c3a 55% 70%,#493628 70%);
+}
+#bike{position:absolute;left:25px;bottom:40px;font-size:55px}
+#rock{position:absolute;right:5px;bottom:40px;font-size:40px}
+#danceGuy{font-size:100px;display:inline-block}
+.dancing{animation:dance .35s infinite alternate}
+@keyframes dance{
+ from{transform:rotate(-18deg) translateY(0)}
+ to{transform:rotate(18deg) translateY(-17px)}
+}
+footer{padding:25px;color:#bdb4d9}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🚀 BARABUBULKA 2.0 🚀</h1>
+<p>MEME CHAOS • ТАНКИ • SIX SEVEN • ГАЗЯВА MARKET</p>
+</header>
+
+<nav>
+<button onclick="page('home')">🏠 Главная</button>
+<button onclick="page('tanks')">🛡️ Танки</button>
+<button onclick="page('meme')">😂 SIX SEVEN</button>
+<button onclick="page('market')">🛒 Market</button>
+<button onclick="page('bikePage')">🏍️ Pit Bike</button>
+<button onclick="page('dance')">🕺 Танцульки</button>
+</nav>
+
+<div>
+<button onclick="toggleMusic()" id="musicButton">🎵 Включить музыку</button>
+</div>
+
+<section id="home" class="active">
+<h2>🔥 ДОБРО ПОЖАЛОВАТЬ В МЕМНЫЙ ХАОС!</h2>
+<div class="card">
+<div style="font-size:65px">🤪🎺🚜</div>
+<p>Здесь происходят самые странные события игровой вселенной.</p>
+<p class="big">ТВОЯ ЦЕЛЬ — СТАТЬ ЛЕГЕНДОЙ!</p>
+</div>
+<div class="card">
+<h2>💰 ТВОЙ БАЛАНС</h2>
+<div class="big" id="coins">100</div>
+<p>Игровые монеты</p>
+</div>
+<div class="card">
+<h2>🎮 Как играть?</h2>
+<p>Побеждай в танковой арене, собирай награды на Pit Bike и трать монеты в Газява Market.</p>
+</div>
+</section>
+
+<section id="tanks">
+<h2>🛡️ ТАНКОВАЯ АРЕНА</h2>
+<p>Наводись на мишень и нажимай «ОГОНЬ»!</p>
+<canvas id="tankCanvas" width="600" height="330"></canvas>
+<div>
+<button onclick="moveTank(-30)">⬅️</button>
+<button onclick="moveTank(30)">➡️</button>
+<button onclick="fireTank()">💥 ОГОНЬ!</button>
+</div>
+<p>Попадания: <span class="big" id="tankHits">0</span></p>
+<button onclick="resetTank()">🔄 Перезапуск</button>
+</section>
+
+<section id="meme">
+<h2>😂 SIX SEVEN MEME</h2>
+<div class="card">
+<div style="font-size:95px">🕺</div>
+<div class="big">SIX SEVEN!!!</div>
+<p>Нажми кнопку и устрой мемный музыкальный хаос!</p>
+<button onclick="sixSeven()">67!!! 🔥</button>
+<button onclick="funnySound('wow')">🤯 ЕЩЁ РАЗ!</button>
+<p id="memeMessage">Ожидание легендарного момента...</p>
+</div>
+</section>
+
+<section id="market">
+<h2>🛒 ГАЗЯВА MARKET</h2>
+<div class="card">
+<p>Покупай игровые предметы за монеты!</p>
+<p>Твой баланс: <span class="big" id="marketCoins">100</span> 🪙</p>
+</div>
+<div class="shopItem">
+<div class="emoji">🥤</div>
+<h3>Газява</h3>
+<p>Цена: 15 🪙</p>
+<button onclick="buy('Газява',15,'🥤')">Купить</button>
+</div>
+<div class="shopItem">
+<div class="emoji">⛏️</div>
+<h3>Кирка</h3>
+<p>Цена: 35 🪙</p>
+<button onclick="buy('Кирка',35,'⛏️')">Купить</button>
+</div>
+<div class="shopItem">
+<div class="emoji">🍪</div>
+<h3>Хрумка</h3>
+<p>Цена: 10 🪙</p>
+<button onclick="buy('Хрумка',10,'🍪')">Купить</button>
+</div>
+<div class="shopItem">
+<div class="emoji">🏆</div>
+<h3>Золотая кирка</h3>
+<p>Цена: 75 🪙</p>
+<button onclick="buy('Золотая кирка',75,'🥇')">Купить</button>
+</div>
+<div class="card">
+<h3>🎒 ТВОЙ ИНВЕНТАРЬ</h3>
+<div id="inventory">Пока пусто...</div>
+</div>
+<p id="marketMessage"></p>
+</section>
+
+<section id="bikePage">
+<h2>🏍️ PIT BIKE RACING</h2>
+<p>Перепрыгивай камни и собирай монеты!</p>
+<div id="bikeTrack">
+<div id="bike">🏍️</div>
+<div id="rock">🪨</div>
+</div>
+<p>Очки: <span class="big" id="bikeScore">0</span></p>
+<button onclick="jumpBike()">⬆️ ПРЫЖОК</button>
+<button onclick="startBike()">▶️ СТАРТ</button>
+<p id="bikeMessage">Нажми СТАРТ!</p>
+</section>
+
+<section id="dance">
+<h2>🕺 МЕМНЫЕ ТАНЦЫ</h2>
+<div class="card">
+<div id="danceGuy">🤪</div>
+<p class="big">ТАНЦУЙ, БАРАБУЛЬКА!</p>
+<button onclick="dance()">🕺 ТАНЦЕВАТЬ!</button>
+<button onclick="stopDance()">🛑 ХВАТИТ</button>
+<p id="danceMessage">Танцпол ждёт тебя!</p>
+</div>
+</section>
+
+<footer>
+BARABUBULKA 2.0 © 2026 • MEME CHAOS 🚀
+</footer>
+
+<script>
+// СОХРАНЕНИЕ ИГРОВОГО ПРОГРЕССА
+let coins=Number(localStorage.getItem("bbCoins"));
+if(!Number.isFinite(coins))coins=100;
+
+let inventory=JSON.parse(localStorage.getItem("bbInventory")||"{}");
+let totalTankHits=0;
+
+function save(){
+ localStorage.setItem("bbCoins",coins);
+ localStorage.setItem("bbInventory",JSON.stringify(inventory));
+ updateCoins();
+}
+function updateCoins(){
+ document.getElementById("coins").textContent=coins;
+ document.getElementById("marketCoins").textContent=coins;
+}
+function page(id){
+ document.querySelectorAll("section").forEach(s=>s.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ if(id==="tanks")drawTank();
+}
+updateCoins();
+showInventory();
+
+// ЗВУКОВОЙ ДВИЖОК
+let audio=null,musicOn=false,musicTimer=null,step=0;
+const notes=[392,523,659,523,440,587,698,587,392,523,784,659,523,440,392,330];
+
+function initAudio(){
+ if(!audio)audio=new(window.AudioContext||window.webkitAudioContext)();
+ if(audio.state==="suspended")audio.resume();
+}
+function tone(freq,duration=.15,type="square",volume=.045){
+ if(!audio)return;
+ const o=audio.createOscillator(),g=audio.createGain();
+ o.type=type;o.frequency.value=freq;
+ g.gain.setValueAtTime(volume,audio.currentTime);
+ g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+duration);
+ o.connect(g);g.connect(audio.destination);
+ o.start();o.stop(audio.currentTime+duration);
+}
+function toggleMusic(){
+ initAudio();
+ musicOn=!musicOn;
+ if(musicOn){
+  musicTick();
+  musicTimer=setInterval(musicTick,210);
+  document.getElementById("musicButton").textContent="🔇 Выключить музыку";
+ }else{
+  clearInterval(musicTimer);
+  document.getElementById("musicButton").textContent="🎵 Включить музыку";
+ }
+}
+function musicTick(){
+ if(!musicOn)return;
+ tone(notes[step%notes.length],.18,"square",.025);
+ if(step%4===0)tone(110,.12,"triangle",.04);
+ if(step%8===5)tone(880,.08,"sawtooth",.018);
+ step++;
+}
+function funnySound(kind){
+ initAudio();
+ if(kind==="hit"){
+  tone(180,.12,"square",.07);
+  setTimeout(()=>tone(700,.15,"square",.06),100);
+ }
+ if(kind==="correct"||kind==="buy"){
+  tone(523,.12,"triangle",.06);
+  setTimeout(()=>tone(659,.12,"triangle",.06),120);
+  setTimeout(()=>tone(784,.2,"triangle",.06),240);
+ }
+ if(kind==="fail"){
+  tone(300,.2,"sawtooth",.05);
+  setTimeout(()=>tone(180,.3,"sawtooth",.05),180);
+ }
+ if(kind==="wow"){
+  tone(880,.12,"square",.06);
+  setTimeout(()=>tone(660,.12,"square",.06),130);
+  setTimeout(()=>tone(990,.25,"triangle",.06),260);
+ }
+}
+
+// ТАНКИ
+const canvas=document.getElementById("tankCanvas");
+const ctx=canvas.getContext("2d");
+let tankX=270,targetX=120,hits=0;
+
+function drawTank(){
+ ctx.clearRect(0,0,600,330);
+ ctx.fillStyle="#263b32";ctx.fillRect(0,0,600,330);
+ ctx.fillStyle="#355e3b";
+ for(let x=0;x<600;x+=50)ctx.fillRect(x,0,2,330);
+
+ ctx.fillStyle="#ffca3a";
+ ctx.beginPath();ctx.arc(targetX+20,75,20,0,Math.PI2);ctx.fill();
+ ctx.fillStyle="#e63946";ctx.fillRect(targetX+13,65,14,20);
+
+ ctx.fillStyle="#8ac926";ctx.fillRect(tankX,245,60,30);
+ ctx.fillStyle="#386641";ctx.fillRect(tankX+15,225,30,25);
+ ctx.fillStyle="#8ac926";ctx.fillRect(tankX+25,218,10,30);
+ ctx.fillStyle="white";ctx.font="17px Arial";
+ ctx.fillText("БАРАБУЛЬКА ТАНК",tankX-30,305);
+}
+function moveTank(d){
+ tankX=Math.max(0,Math.min(540,tankX+d));drawTank();
+}
+function fireTank(){
+ const hit=Math.abs(tankX+30-targetX-20)<45;
+ ctx.strokeStyle="#ffca3a";ctx.lineWidth=5;
+ ctx.beginPath();ctx.moveTo(tankX+30,220);ctx.lineTo(tankX+30,95);ctx.stroke();
+ if(hit){
+  hits++;coins+=10;save();funnySound("hit");
+  targetX=30+Math.random()*520;
+  document.getElementById("tankHits").textContent=hits;
+ }else{
+  funnySound("fail");
+ }
+ setTimeout(drawTank,160);
+}
+function resetTank(){
+ tankX=270;targetX=120;hits=0;
+ document.getElementById("tankHits").textContent=0;
+ drawTank();
+}
+drawTank();
+
+// SIX SEVEN
+function sixSeven(){
+ funnySound("wow");
+ coins+=2;save();
+ document.getElementById("memeMessage").textContent=
+ "SIIIIX SEVEEEEN!!! +2 МОНЕТЫ 😂🔥";
+}
+
+// ГАЗЯВА MARKET
+function buy(name,price,emoji){
+ if(coins<price){
+  document.getElementById("marketMessage").textContent="😅 Не хватает монет!";
+  funnySound("fail");return;
+ }
+ coins-=price;
+ inventory[name]=(inventory[name]||0)+1;
+ save();showInventory();funnySound("buy");
+ document.getElementById("marketMessage").textContent=
+ "🎉 Куплено: "+emoji+" "+name+"!";
+}
+function showInventory(){
+ const box=document.getElementById("inventory");
+ const items=Object.entries(inventory);
+ box.innerHTML=items.length?
+ items.map(([name,count])=>"<p>"+name+": ×"+count+"</p>").join(""):
+ "Пока пусто...";
+}
+
+// PIT BIKE
+let bikeScore=0,bikeRunning=false,jumping=false,bikeTimer=null;
+let rockPos=0;
+const bike=document.getElementById("bike");
+const rock=document.getElementById("rock");
+
+function startBike(){
+ clearInterval(bikeTimer);
+ bikeScore=0;rockPos=0;bikeRunning=true;jumping=false;
+ bike.style.bottom="40px";rock.style.right="5px";
+ document.getElementById("bikeScore").textContent=0;
+ document.getElementById("bikeMessage").textContent="ПОЕХАЛИ!";
+ bikeTimer=setInterval(()=>{
+  if(!bikeRunning)return;
+  rockPos+=7;
+  if(rockPos>340){
+   rockPos=0;bikeScore++;coins+=3;save();
+   document.getElementById("bikeScore").textContent=bikeScore;
+   funnySound("correct");
+  }
+  rock.style.right=rockPos+"px";
+  if(rockPos>205&&rockPos<285&&!jumping){
+   bikeRunning=false;clearInterval(bikeTimer);
+   document.getElementById("bikeMessage").textContent="💥 АВАРИЯ! Попробуй ещё!";
+   funnySound("fail");
+  }
+ },40);
+}
+function jumpBike(){
+ if(!bikeRunning||jumping)return;
+ jumping=true;bike.style.bottom="115px";
+ setTimeout(()=>{
+  bike.style.bottom="40px";jumping=false;
+ },650);
+}
+
+// ТАНЦЫ
+let danceTimer=null;
+function dance(){
+ const guy=document.getElementById("danceGuy");
+ guy.classList.add("dancing");
+ document.getElementById("danceMessage").textContent="💃 МЕМНЫЙ ТАНЦЕВАЛЬНЫЙ РЕЖИМ!";
+ funnySound("wow");
+ clearInterval(danceTimer);
+ danceTimer=setInterval(()=>funnySound("wow"),1300);
+}
+function stopDance(){
+ document.getElementById("danceGuy").classList.remove("dancing");
+ document.getElementById("danceMessage").textContent="Танцы окончены!";
+ clearInterval(danceTimer);
+}
+</script>
+</body>
